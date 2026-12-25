@@ -6,28 +6,35 @@ const path = require('path');
 
 const execFileAsync = promisify(execFile);
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-if (!SUPABASE_URL || !SERVICE_KEY) {
-  throw new Error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before starting worker.js.');
+const CONVEX_URL = (process.env.CONVEX_URL || '').replace(/\/+$/, '');
+const CONVEX_SECRET = process.env.CONVEX_API_SECRET || '';
+if (!CONVEX_URL || !CONVEX_SECRET) {
+  throw new Error('Set CONVEX_URL and CONVEX_API_SECRET before starting worker.js.');
 }
 
-const headers = {
-  apikey: SERVICE_KEY,
-  Authorization: `Bearer ${SERVICE_KEY}`,
-  'Content-Type': 'application/json',
-};
-
-async function patchJob(id, fields) {
-  await fetch(`${SUPABASE_URL}/rest/v1/story_jobs?id=eq.${encodeURIComponent(id)}`, {
-    method: 'PATCH',
-    headers,
-    body: JSON.stringify({ ...fields, updated_at: new Date().toISOString() }),
+async function callConvex(kind, fnPath, args = {}) {
+  const res = await fetch(`${CONVEX_URL}/api/${kind}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      path: fnPath,
+      args: { ...args, secret: CONVEX_SECRET },
+      format: 'json',
+    }),
   });
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok || payload.status === 'error') {
+    throw new Error(payload.errorMessage || `Convex HTTP ${res.status}`);
+  }
+  return payload.value;
+}
+
+async function patchJob(id, status, message) {
+  await callConvex('mutation', 'storyJobs:update', { id, status, message });
 }
 
 async function processJob(job) {
-  await patchJob(job.id, { status: 'processing', message: 'Downloading video...' });
+  await patchJob(job.id, 'processing', 'Downloading video...');
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ig-worker-'));
 
   try {
@@ -47,7 +54,7 @@ async function processJob(job) {
     const storyMp4 = path.join(workDir, 'story.mp4');
     const thumbJpg = path.join(workDir, 'thumb.jpg');
 
-    await patchJob(job.id, { status: 'processing', message: 'Encoding 9:16 MP4...' });
+    await patchJob(job.id, 'processing', 'Encoding 9:16 MP4...');
     await execFileAsync('ffmpeg', [
       '-y', '-i', rawPath, '-t', '59',
       '-vf', 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2',
@@ -62,7 +69,7 @@ async function processJob(job) {
       thumbJpg,
     ]);
 
-    await patchJob(job.id, { status: 'processing', message: 'Uploading Story...' });
+    await patchJob(job.id, 'processing', 'Uploading Story...');
     const pyBin = path.join(__dirname, '.venv', 'bin', 'python');
     await execFileAsync(pyBin, [
       path.join(__dirname, 'upload_story.py'),
@@ -71,10 +78,10 @@ async function processJob(job) {
       thumbJpg,
     ]);
 
-    await patchJob(job.id, { status: 'posted', message: 'Story posted.' });
+    await patchJob(job.id, 'posted', 'Story posted.');
   } catch (err) {
     const msg = (err.stderr || err.message || 'Upload failed.').trim().split('\n').pop();
-    await patchJob(job.id, { status: 'failed', message: msg.slice(0, 200) });
+    await patchJob(job.id, 'failed', msg.slice(0, 200));
   } finally {
     fs.rmSync(workDir, { recursive: true, force: true });
   }
@@ -82,14 +89,8 @@ async function processJob(job) {
 
 async function poll() {
   try {
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/story_jobs?status=eq.pending&order=created_at.asc&limit=1`,
-      { headers }
-    );
-    if (res.ok) {
-      const [job] = await res.json();
-      if (job) await processJob(job);
-    }
+    const job = await callConvex('query', 'storyJobs:nextPending');
+    if (job) await processJob(job);
   } catch (err) {
     console.error('Poll error:', err.message);
   }

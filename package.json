@@ -12,5 +12,8 @@
   "license": "ISC",
   "devDependencies": {
     "electron": "^45.8.2"
+  },
+  "dependencies": {
+    "convex": "^1.52.0"
   }
 }
