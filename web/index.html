@@ -19,27 +19,21 @@
         radial-gradient(circle at 88% 92%, rgba(131, 58, 180, 0.2), transparent 38%),
         #09090b;
     }
-    .shell {
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      display: grid;
-      gap: 16px;
-    }
+    .shell { width: 100%; max-width: 680px; margin: 0 auto; display: grid; gap: 16px; }
     .panel {
       padding: 22px;
       border-radius: 18px;
       background: rgba(20, 20, 24, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
     }
-    .top {
+    .top, .queue-head, .job-top, .job-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+    .top { margin-bottom: 16px; }
     .brand { display: flex; align-items: center; gap: 11px; }
     .logo {
       width: 36px;
@@ -48,54 +42,41 @@
       display: grid;
       place-items: center;
       background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af);
-      box-shadow: 0 6px 18px rgba(221, 42, 123, 0.35);
     }
-    h1 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+    h1 { margin: 0; font-size: 17px; }
     .sub { margin: 2px 0 0; font-size: 12px; color: #a1a1aa; }
-    .sync-dot {
+    .sync-dot, .pill, .filter-btn, .mini-btn {
       font-size: 11px;
-      color: #a1a1aa;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e4e4e7;
     }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .tab {
-      padding: 11px 12px;
+      padding: 11px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: rgba(255, 255, 255, 0.03);
       color: #f4f4f5;
-      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
     }
-    .tab.active {
-      border-color: rgba(221, 42, 123, 0.55);
-      background: linear-gradient(135deg, rgba(221, 42, 123, 0.18), rgba(129, 52, 175, 0.18));
+    .tab.active, .filter-btn.active {
+      border-color: rgba(221, 42, 123, 0.6);
+      background: rgba(221, 42, 123, 0.18);
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    label {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #a1a1aa;
-      margin: 0 0 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
+    .fields { display: grid; gap: 10px; }
+    label { display: block; font-size: 10.5px; color: #a1a1aa; margin-bottom: 5px; text-transform: uppercase; }
     input {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(255, 255, 255, 0.04);
       color: #f4f4f5;
-      font-size: 13.5px;
-      outline: none;
     }
-    input:focus { border-color: rgba(221, 42, 123, 0.7); }
     .submit {
       width: 100%;
       margin-top: 14px;
@@ -103,40 +84,13 @@
       border: 0;
       border-radius: 12px;
       color: #fff;
-      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
-      box-shadow: 0 8px 20px rgba(221, 42, 123, 0.28);
     }
-    .submit:hover { filter: brightness(1.07); }
     .feedback { margin-top: 10px; font-size: 12px; color: #a1a1aa; min-height: 16px; }
     .feedback.error { color: #fb7185; }
-    .queue-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .queue-title { font-size: 13px; font-weight: 600; }
-    .filters { display: flex; gap: 6px; }
-    .filter-btn {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: rgba(255, 255, 255, 0.03);
-      color: #d4d4d8;
-      font-size: 11.5px;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      border-color: rgba(221, 42, 123, 0.6);
-      background: rgba(221, 42, 123, 0.16);
-      color: #fff;
-    }
-    .jobs { display: grid; gap: 9px; }
+    .jobs { display: grid; gap: 9px; margin-top: 12px; }
     .job {
       padding: 12px;
       border-radius: 12px;
@@ -145,51 +99,13 @@
       display: grid;
       gap: 6px;
     }
-    .job-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .acc-tag { font-size: 11px; font-weight: 700; color: #e4e4e7; }
-    .pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e4e4e7;
-    }
-    .pill.posted { background: rgba(34, 197, 94, 0.18); color: #86efac; }
-    .pill.failed { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
-    .pill.processing { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-    .url-text {
-      font-size: 12.5px;
-      color: #d4d4d8;
-      word-break: break-all;
-    }
-    .job-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: #8b8b95;
-    }
-    .mini-actions { display: flex; gap: 6px; flex-shrink: 0; }
-    .mini-btn {
-      padding: 4px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.04);
-      color: #e4e4e7;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .mini-btn:hover { background: rgba(255, 255, 255, 0.1); }
-    .empty { font-size: 12.5px; color: #71717a; text-align: center; padding: 18px 0; }
+    .pill.posted { color: #86efac; }
+    .pill.failed { color: #fda4af; }
+    .pill.processing { color: #fcd34d; }
+    .url-text { font-size: 12.5px; word-break: break-all; }
+    .job-foot { font-size: 11.5px; color: #8b8b95; }
+    .mini-actions, .filters { display: flex; gap: 6px; }
+    .filter-btn, .mini-btn { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -197,166 +113,193 @@
     <section class="panel">
       <div class="top">
         <div class="brand">
-          <div class="logo">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-              <circle cx="12" cy="12" r="4"></circle>
-              <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"></circle>
-            </svg>
+          <div class="logo">IG</div>
+          <div>
+            <h1>IG Dual Inbox</h1>
+            <p class="sub">Remote Video Story Queue (Vercel + Supabase)</p>
           </div>
+        </div>
+        <span id="sync-dot" class="sync-dot">Auto-sync: 6s</span>
+      </div>
 
-IG Dual Inbox
-Remote Video Story Queue (Vercel + Supabase)
-Auto-sync: 6s
-Account 1 (ig-1)
-Account 2 (ig-2)
-Dashboard token
-Video URL
-+ Queue Video Story
-Recent Story Jobs
+      <div class="tabs">
+        <button type="button" class="tab active" data-id="ig-1">Account 1 (ig-1)</button>
+        <button type="button" class="tab" data-id="ig-2">Account 2 (ig-2)</button>
+      </div>
 
-All
-Account 1
-Account 2
+      <div class="fields">
+        <div>
+          <label for="token">Dashboard token</label>
+          <input id="token" type="password" placeholder="Matches DASHBOARD_TOKEN on Vercel" />
+        </div>
+        <div>
+          <label for="video">Video URL</label>
+          <input id="video" type="url" placeholder="Paste video URL..." />
+        </div>
+      </div>
 
+      <button id="send" class="submit" type="button">+ Queue Video Story</button>
+      <div id="feedback" class="feedback"></div>
+    </section>
 
+    <section class="panel">
+      <div class="queue-head">
+        <span>Recent Story Jobs</span>
+        <div class="filters">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="ig-1">Account 1</button>
+          <button type="button" class="filter-btn" data-filter="ig-2">Account 2</button>
+        </div>
+      </div>
+      <div id="jobs" class="jobs"></div>
+    </section>
+  </main>
+  <script>
+    let accountId = 'ig-1';
+    let filterAccount = 'all';
+    const tokenEl = document.getElementById('token');
+    const videoEl = document.getElementById('video');
+    const feedbackEl = document.getElementById('feedback');
+    const jobsEl = document.getElementById('jobs');
+    const syncDot = document.getElementById('sync-dot');
 
-let accountId = 'ig-1';
-let filterAccount = 'all';
-const tokenEl = document.getElementById('token');
-const videoEl = document.getElementById('video');
-const feedbackEl = document.getElementById('feedback');
-const jobsEl = document.getElementById('jobs');
-const syncDot = document.getElementById('sync-dot');
-tokenEl.value = localStorage.getItem('ig_dual_token') || '';
-tokenEl.addEventListener('input', () => {
-localStorage.setItem('ig_dual_token', tokenEl.value.trim());
-});
-function setFeedback(text, isError = false) {
-feedbackEl.textContent = text || '';
-feedbackEl.classList.toggle('error', isError);
-}
-function authHeaders() {
-const h = { 'Content-Type': 'application/json' };
-const t = tokenEl.value.trim();
-if (t) h.Authorization = 'Bearer ' + t;
-return h;
-}
-async function loadJobs() {
-try {
-const qs = filterAccount === 'all' ? '' : '?account=' + encodeURIComponent(filterAccount);
-const res = await fetch('/api/jobs' + qs, { headers: authHeaders() });
-const data = await res.json().catch(() => null);
-if (!res.ok) {
-syncDot.textContent = 'Auth / config needed';
-if (data && data.error) setFeedback(data.error, true);
-return;
-}
-syncDot.textContent = 'Synced ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-renderJobs(Array.isArray(data) ? data : []);
-} catch {
-syncDot.textContent = 'Offline';
-}
-}
-function renderJobs(rows) {
-jobsEl.innerHTML = '';
-if (rows.length === 0) {
-const empty = document.createElement('div');
-empty.className = 'empty';
-empty.textContent = 'No queued Story jobs yet.';
-jobsEl.appendChild(empty);
-return;
-}
-for (const row of rows) {
-const card = document.createElement('div');
-card.className = 'job';
-const top = document.createElement('div');
-top.className = 'job-top';
-const tag = document.createElement('span');
-tag.className = 'acc-tag';
-tag.textContent = row.account_id === 'ig-1' ? 'Account 1 (ig-1)' : 'Account 2 (ig-2)';
-const pill = document.createElement('span');
-pill.className = 'pill ' + row.status;
-pill.textContent = row.status;
-top.append(tag, pill);
-const url = document.createElement('div');
-url.className = 'url-text';
-url.textContent = row.video_url;
-const foot = document.createElement('div');
-foot.className = 'job-foot';
-const msg = document.createElement('span');
-msg.textContent = row.message || 'Queued';
-const actions = document.createElement('div');
-actions.className = 'mini-actions';
-if (row.status === 'failed') {
-const retryBtn = document.createElement('button');
-retryBtn.type = 'button';
-retryBtn.className = 'mini-btn';
-retryBtn.textContent = 'Retry';
-retryBtn.addEventListener('click', async () => {
-await fetch('/api/jobs', {
-method: 'PATCH',
-headers: authHeaders(),
-body: JSON.stringify({ id: row.id }),
-});
-loadJobs();
-});
-actions.appendChild(retryBtn);
-}
-const delBtn = document.createElement('button');
-delBtn.type = 'button';
-delBtn.className = 'mini-btn';
-delBtn.textContent = 'Delete';
-delBtn.addEventListener('click', async () => {
-await fetch('/api/jobs?id=' + encodeURIComponent(row.id), {
-method: 'DELETE',
-headers: authHeaders(),
-});
-loadJobs();
-});
-actions.appendChild(delBtn);
-foot.append(msg, actions);
-card.append(top, url, foot);
-jobsEl.appendChild(card);
-}
-}
-for (const btn of document.querySelectorAll('.tab')) {
-btn.addEventListener('click', () => {
-accountId = btn.dataset.id;
-document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === btn));
-});
-}
-for (const btn of document.querySelectorAll('.filter-btn')) {
-btn.addEventListener('click', () => {
-filterAccount = btn.dataset.filter;
-document.querySelectorAll('.filter-btn').forEach((f) => f.classList.toggle('active', f === btn));
-loadJobs();
-});
-}
-document.getElementById('send').addEventListener('click', async () => {
-const videoUrl = videoEl.value.trim();
-if (!videoUrl) {
-setFeedback('Paste a video URL first.', true);
-return;
-}
-setFeedback('Queueing Story job...');
-const res = await fetch('/api/jobs', {
-method: 'POST',
-headers: authHeaders(),
-body: JSON.stringify({ accountId, videoUrl }),
-});
-const data = await res.json().catch(() => ({}));
-if (res.ok) {
-setFeedback('Queued for ' + accountId + '. Your worker will pick it up shortly.');
-videoEl.value = '';
-loadJobs();
-} else {
-setFeedback(data.error || 'Could not queue job.', true);
-}
-});
-tokenEl.addEventListener('change', loadJobs);
-loadJobs();
-setInterval(loadJobs, 6000);
+    tokenEl.value = localStorage.getItem('ig_dual_token') || '';
+    tokenEl.addEventListener('input', () => localStorage.setItem('ig_dual_token', tokenEl.value.trim()));
 
+    function setFeedback(text, isError = false) {
+      feedbackEl.textContent = text || '';
+      feedbackEl.classList.toggle('error', isError);
+    }
 
+    function authHeaders() {
+      const h = { 'Content-Type': 'application/json' };
+      const t = tokenEl.value.trim();
+      if (t) h.Authorization = 'Bearer ' + t;
+      return h;
+    }
 
+    async function loadJobs() {
+      try {
+        const qs = filterAccount === 'all' ? '' : '?account=' + encodeURIComponent(filterAccount);
+        const res = await fetch('/api/jobs' + qs, { headers: authHeaders() });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) {
+          syncDot.textContent = 'Auth / config needed';
+          if (data && data.error) setFeedback(data.error, true);
+          return;
+        }
+        syncDot.textContent = 'Synced ' + new Date().toLocaleTimeString();
+        renderJobs(Array.isArray(data) ? data : []);
+      } catch {
+        syncDot.textContent = 'Offline';
+      }
+    }
+
+    function renderJobs(rows) {
+      jobsEl.innerHTML = '';
+      if (!rows.length) {
+        jobsEl.textContent = 'No queued Story jobs yet.';
+        return;
+      }
+      for (const row of rows) {
+        const card = document.createElement('div');
+        card.className = 'job';
+
+        const top = document.createElement('div');
+        top.className = 'job-top';
+        const tag = document.createElement('strong');
+        tag.textContent = row.account_id === 'ig-1' ? 'Account 1 (ig-1)' : 'Account 2 (ig-2)';
+        const pill = document.createElement('span');
+        pill.className = 'pill ' + row.status;
+        pill.textContent = row.status;
+        top.append(tag, pill);
+
+        const url = document.createElement('div');
+        url.className = 'url-text';
+        url.textContent = row.video_url;
+
+        const foot = document.createElement('div');
+        foot.className = 'job-foot';
+        const msg = document.createElement('span');
+        msg.textContent = row.message || 'Queued';
+
+        const actions = document.createElement('div');
+        actions.className = 'mini-actions';
+        if (row.status === 'failed') {
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'mini-btn';
+          retry.textContent = 'Retry';
+          retry.onclick = async () => {
+            await fetch('/api/jobs', {
+              method: 'PATCH',
+              headers: authHeaders(),
+              body: JSON.stringify({ id: row.id }),
+            });
+            loadJobs();
+          };
+          actions.appendChild(retry);
+        }
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'mini-btn';
+        del.textContent = 'Delete';
+        del.onclick = async () => {
+          await fetch('/api/jobs?id=' + encodeURIComponent(row.id), {
+            method: 'DELETE',
+            headers: authHeaders(),
+          });
+          loadJobs();
+        };
+        actions.appendChild(del);
+
+        foot.append(msg, actions);
+        card.append(top, url, foot);
+        jobsEl.appendChild(card);
+      }
+    }
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.onclick = () => {
+        accountId = btn.dataset.id;
+        document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === btn));
+      };
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.onclick = () => {
+        filterAccount = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((f) => f.classList.toggle('active', f === btn));
+        loadJobs();
+      };
+    });
+
+    document.getElementById('send').onclick = async () => {
+      const videoUrl = videoEl.value.trim();
+      if (!videoUrl) {
+        setFeedback('Paste a video URL first.', true);
+        return;
+      }
+      setFeedback('Queueing Story job...');
+      const res = await fetch('/api/jobs', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ accountId, videoUrl }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setFeedback('Queued for ' + accountId + '.');
+        videoEl.value = '';
+        loadJobs();
+      } else {
+        setFeedback(data.error || 'Could not queue job.', true);
+      }
+    };
+
+    tokenEl.addEventListener('change', loadJobs);
+    loadJobs();
+    setInterval(loadJobs, 6000);
+  </script>
+</body>
+</html>
