@@ -1,5 +1,7 @@
 # IG Dual Inbox
 
+[![Syntax Check](https://github.com)](https://github.com)
+
 Desktop Electron wrapper for keeping two personal Instagram accounts logged in side by side with isolated session partitions, unread title badges, feed suggestion filtering, and video Story uploading from a URL.
 
 ## Features
