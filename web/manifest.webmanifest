@@ -1,0 +1,8 @@
+{
+  "name": "IG Dual Inbox",
+  "short_name": "IG Inbox",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#dd2a7b"
+}
