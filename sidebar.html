@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    body {
+      margin: 0; height: 100vh; display: flex; flex-direction: column; padding: 18px 14px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f4f4f5;
+      background: radial-gradient(circle at 12% 4%, rgba(225,48,108,0.2), transparent 38%), radial-gradient(circle at 88% 96%, rgba(131,58,180,0.18), transparent 40%), #09090b;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 18px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .logo { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); box-shadow: 0 6px 18px rgba(221,42,123,0.35); }
+    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11px; color: #71717a; }
+    .section-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: #71717a; padding: 0 8px; margin: 4px 0 8px; }
+    .account { width: 100%; display: flex; align-items: center; gap: 11px; padding: 10px; margin-bottom: 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.025); color: inherit; text-align: left; cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease; }
+    .account:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.13); }
+    .account:active { transform: scale(0.985); }
+    .account.active { background: linear-gradient(135deg, rgba(221,42,123,0.14), rgba(129,52,175,0.14)); border-color: rgba(221,42,123,0.45); box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+    .ring { width: 38px; height: 38px; border-radius: 999px; padding: 2px; flex-shrink: 0; background: rgba(255,255,255,0.14); }
+    .account.active .ring { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); }
+    .avatar { width: 100%; height: 100%; border-radius: 999px; background: #141418; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #f4f4f5; }
+    .meta { min-width: 0; flex: 1; }
+    .name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { font-size: 11px; color: #8b8b95; margin-top: 1px; }
+    .badge { display: none; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #ff3b5c, #dd2a7b); box-shadow: 0 2px 10px rgba(255,59,92,0.45); }
+    .badge.show { display: inline-flex; }
+    .actions { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 8px; }
+    .url-input { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: #f4f4f5; font-size: 12px; outline: none; user-select: text; }
+    .url-input:focus { border-color: rgba(221,42,123,0.65); }
+    .url-input::placeholder { color: #71717a; }
+    .story-status { min-height: 14px; max-height: 54px; overflow-y: auto; font-size: 11px; color: #a1a1aa; padding: 0 2px; word-break: break-word; }
+    .story-status.error { color: #fb7185; }
+    .action-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); font-size: 13px; font-weight: 600; color: #f4f4f5; background: rgba(255,255,255,0.04); cursor: pointer; transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease; }
+    .action-btn:hover { background: rgba(255,255,255,0.09); }
+    .action-btn:active { transform: scale(0.985); }
+    .story-btn { border: 0; background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%); box-shadow: 0 8px 20px rgba(221,42,123,0.3); }
+    .story-btn:hover { filter: brightness(1.08); background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%); }
+    .story-btn.active { box-shadow: 0 0 0 2px #fff, 0 8px 20px rgba(221,42,123,0.45); }
+    .hint { text-align: center; font-size: 10.5px; color: #52525b; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <div class="logo">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+        <circle cx="12" cy="12" r="4"></circle>
+        <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"></circle>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title">Dual Inbox</div>
+      <div class="brand-sub">Isolated sessions</div>
+    </div>
+  </div>
+  <div class="section-label">Accounts</div>
+  <button id="btn-ig-1" class="account active">
+    <div class="ring"><div class="avatar" id="av-ig-1">A1</div></div>
+    <div class="meta">
+      <div class="name" id="name-ig-1">Account 1</div>
+      <div class="sub" id="sub-ig-1">Direct Inbox</div>
+    </div>
+    <span class="badge" id="badge-ig-1"></span>
+  </button>
+  <button id="btn-ig-2" class="account">
+    <div class="ring"><div class="avatar" id="av-ig-2">A2</div></div>
+    <div class="meta">
+      <div class="name" id="name-ig-2">Account 2</div>
+      <div class="sub" id="sub-ig-2">Direct Inbox</div>
+    </div>
+    <span class="badge" id="badge-ig-2"></span>
+  </button>
+  <div class="actions">
+    <input id="story-url" class="url-input" type="url" placeholder="Paste video URL..." />
+    <div id="story-status" class="story-status"></div>
+    <button id="btn-story" class="action-btn story-btn">+ New Story</button>
+    <button id="btn-inbox" class="action-btn">Direct Inbox</button>
+    <div class="hint">Switch quickly with Ctrl+1 / Ctrl+2</div>
+  </div>
+  <script>
+    const urlInput = document.getElementById("story-url");
+    const statusEl = document.getElementById("story-status");
+    for (const id of ["ig-1", "ig-2"]) {
+      document.getElementById("btn-" + id).addEventListener("click", () => {
+        window.inboxAPI.switchAccount(id);
+      });
+    }
+    document.getElementById("btn-story").addEventListener("click", () => {
+      window.inboxAPI.openStory(urlInput.value);
+    });
+    document.getElementById("btn-inbox").addEventListener("click", () => {
+      window.inboxAPI.openInbox();
+    });
+    window.inboxAPI.onStoryStatus(({ text, isError }) => {
+      statusEl.textContent = text || "";
+      statusEl.classList.toggle("error", Boolean(isError));
+    });
+    window.inboxAPI.onState(({ activeId, unreadCounts, activeMode, accounts }) => {
+      if (accounts) {
+        for (const acc of accounts) {
+          document.getElementById("name-" + acc.id).textContent = acc.label;
+          document.getElementById("av-" + acc.id).textContent = acc.initials;
+        }
+      }
+      for (const id of ["ig-1", "ig-2"]) {
+        const isActive = id === activeId;
+        document.getElementById("btn-" + id).classList.toggle("active", isActive);
+        document.getElementById("sub-" + id).textContent =
+          isActive && activeMode === "story" ? "Story Composer" : "Direct Inbox";
+        const badge = document.getElementById("badge-" + id);
+        const n = unreadCounts[id] || 0;
+        badge.textContent = n;
+        badge.classList.toggle("show", n > 0);
+      }
+      document.getElementById("btn-story").classList.toggle("active", activeMode === "story");
+    });
+  </script>
+</body>
+</html>

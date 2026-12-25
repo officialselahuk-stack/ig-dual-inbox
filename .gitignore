@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+session-*.json
+cookies.txt
+*.mp4
+*.mov
+*.webm
+*.jpg
+.env
+.env.*
